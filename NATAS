@@ -37,8 +37,8 @@ JDrPnuZAKyl6MkiqQGFIddrqpvgOASth
 Steps Followed:
 1.Opened the website in my browser with the given username and the password that I found on the previous level.
 2.When inspecting the source page it was written "Not even Google will find it this time...".
-3.This tells me that the password is in a place where google can't access so I opened robots.txt and found the path.
-4.Opened the path to find a file "User.txt" which google cant access and hence found the password.
+3.This tells me that the password is in a place where google can't access so I opened robots.txt and found the path of disallowed folder.
+4.Opened the folder to find a file "User.txt" which google cant access and hence found the password.
 
 LEVEL 4
 
@@ -86,6 +86,32 @@ Steps Followed:
 3. Checked the page source and found a comment saying the next password is at /etc/natas_webpass/natas8.
 4. First I just added the path to the end of the URL and it failed.
 5. Then I replaced the value of the page parameter with the file path instead, and the page loaded the file and showed the password for the next level.
+
+
+LEVEL 8
+
+Password:
+UdxmI27dTaXmnd1rxKQTfws6jihTdcQ9
+
+Steps Followed:
+1. Logged in to natas8 with the password from the last level.
+2. The page had an input box asking for a secret, so I opened View Sourcecode.
+3. The PHP stored the secret in encoded form, using base64_encode(), strrev() and bin2hex() on it.
+4. To get the original, I had to undo those in reverse order: Base64 decode, then reverse the string, then hex to text.
+5. A few online tools didn't work for me, but doing the three steps one after another gave me the secret: oubWYf2kBq.
+6. Entered it in the input box and the page showed the password for the next level.
+
+LEVEL 9
+
+Password:
+EgjlkzB6E8LJyf2Obt4q7q4ewt5ZWSNv
+
+Steps Followed:
+1. Logged in to natas9 with the password from the last level.
+2. The page had a search box for finding words in a dictionary, so I tried a few normal words first to see how the results looked.
+3. Opened View Sourcecode and saw that the PHP used passthru() to run a grep command on dictionary.txt, with my input dropped straight into it.
+4. Since nothing was filtered, I could add my own shell command to the search. I entered cat /etc/natas_webpass/natas10  in the box.
+5. The server ran my command too, and the page showed the password for the next level.
 
 
 
