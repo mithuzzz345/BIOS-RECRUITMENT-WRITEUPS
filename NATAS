@@ -1,1 +1,101 @@
+NATAS WRITEUPS
+OverTheWire — Fundamentals
+
+LEVEL 0
+Password:
+scfWG6qNEIdzqVyfRwEGXyNUfFZkZeQ7
+
+Steps Followed:
+1.Opened the Natas level 0 task in OverTheWire website
+where a web address , username and password is given.
+2.opened the website in my browser with the given username and password.
+3.Since it shows "You can find the password for the next level on this page"
+i inspected the source code and found the Password.
+
+LEVEL 1
+Password:
+vsDOxoXyq3wckCP1ZmTZ71ngIA606odB
+
+Steps Followed:
+1.Opened the website in my browser with the given username and the password that I found on the previous level.
+2.But this time i was not able to inspect the source code by rightclicking on my mouse.
+3.So I used ctrl + U to inspect the source code and find the flag. 
+
+LEVEL 2
+Password:
+K30JrSRHzjxq3paUQuwozY4MNvmNFyhI
+
+Steps Followed:
+1.Opened the website in my browser with the given username and the password that I found on the previous level.
+2.When inspecting the source page I found two png files in it.
+3.One of them consisted the password.
+
+LEVEL 3
+Password:
+JDrPnuZAKyl6MkiqQGFIddrqpvgOASth
+
+Steps Followed:
+1.Opened the website in my browser with the given username and the password that I found on the previous level.
+2.When inspecting the source page it was written "Not even Google will find it this time...".
+3.This tells me that the password is in a place where google can't access so I opened robots.txt and found the path.
+4.Opened the path to find a file "User.txt" which google cant access and hence found the password.
+
+LEVEL 4
+
+Password:
+e4z2Noy3oqwPJUWzJH0dseN67Cn1sy2M
+
+Steps Followed:
+1. Opened the website with username natas4 and the password from the previous level.
+2. The page said access is allowed only if the request comes from natas5, so the server was checking the HTTP Referer header.
+3. Used curl with the -e flag to set the referer: curl -u natas4:JDrPnuZAKyl6MkiqQGFIddrqpvgOASth -e http://natas5.natas.labs.overthewire.org/ http://natas4.natas.labs.overthewire.org/
+4. The response displayed the password for the next level.
+
+LEVEL 5
+
+Password:
+7mhjtShJAcld2NYbKHEadnhEwRn2P8VT
+
+Steps Followed:
+1. Logged in to natas5 with the password from the last level.
+2. The page said I wasn't logged in, but there was no login form anywhere.
+3. Opened Firefox dev tools (F12), went to Storage, then Cookies, and saw a cookie called loggedin with the value 0.
+4. Changed it to 1 and refreshed the page.
+5. It worked and the page showed the password for the next level.
+
+LEVEL 6
+
+Password:
+B1szg95UcTnrzwnF3i3TzYHlyYh8iBV0
+
+Steps Followed:
+1. Logged in to natas6 with the password from the last level.
+2. The page had an input box asking for a secret, and I had no idea what it was, so I clicked View Sourcecode.
+3. The PHP code included a file called secret.inc from the includes folder.
+4. Opened /includes/secret.inc directly in the browser and found the secret: FOEIUWGHFEEUHOFUOIU
+5. Entered it in the input box and submitted, and the page showed the password for the next level.
+
+LEVEL 7
+
+Password:
+ugXL95KQmUAJJj6bMezOlBNDyI9Imwkc
+
+Steps Followed:
+1. Logged in to natas7 with the password from the last level.
+2. The page had two links, Home and About, and clicking them changed the page parameter in the URL.
+3. Checked the page source and found a comment saying the next password is at `/etc/natas_webpass/natas8`.
+4. First I just added the path to the end of the URL and it failed.
+5. Then I replaced the value of the page parameter with the file path instead, and the page loaded the file and showed the password for the next level.
+
+
+
+
+
+
+
+
+
+
+
+
 
