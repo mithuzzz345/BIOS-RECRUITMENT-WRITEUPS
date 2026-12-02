@@ -83,7 +83,7 @@ ugXL95KQmUAJJj6bMezOlBNDyI9Imwkc
 Steps Followed:
 1. Logged in to natas7 with the password from the last level.
 2. The page had two links, Home and About, and clicking them changed the page parameter in the URL.
-3. Checked the page source and found a comment saying the next password is at `/etc/natas_webpass/natas8`.
+3. Checked the page source and found a comment saying the next password is at /etc/natas_webpass/natas8.
 4. First I just added the path to the end of the URL and it failed.
 5. Then I replaced the value of the page parameter with the file path instead, and the page loaded the file and showed the password for the next level.
 
